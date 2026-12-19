@@ -84,7 +84,9 @@ const KEY='mill_cundinamarca_simulacro_65';
 function demoSoldNumbers(){const nums=Array.from({length:10000},(_,i)=>String(i).padStart(4,'0'));let seed=20261219;const random=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};for(let i=nums.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[nums[i],nums[j]]=[nums[j],nums[i]];}return nums.slice(0,6500).sort();}
 const defaults={price:60000,nequi:'3103289887',bre:'3103289887',whats:'573160628159',pin:'1234',prize1:'Premio principal',prize2:'Premio adicional',sold:[]};
 let data=load(),selected=new Set(),method='Nequi';
-data.sold=demoSoldNumbers();save();
+// Se conservan todos los números que ya estaban vendidos y se agregan los nuevos.
+const additionalSoldNumbers=['2845','5144','9798','2322','3204','9937','2667','1025','0616','6628','4394','1315','9172','7219'];
+data.sold=[...new Set([...demoSoldNumbers(),...additionalSoldNumbers])].sort();save();
 function load(){try{return {...defaults,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){return {...defaults}}}
 function save(){localStorage.setItem(KEY,JSON.stringify(data))}
 const $=id=>document.getElementById(id);
