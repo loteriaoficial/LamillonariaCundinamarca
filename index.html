@@ -86,7 +86,7 @@ const defaults={price:60000,nequi:'3103289887',bre:'3103289887',whats:'573160628
 let data=load(),selected=new Set(),method='Nequi';
 // Se conservan todos los números que ya estaban vendidos y se agregan los nuevos.
 const additionalSoldNumbers=['2845','5144','9798','2322','3204','9937','2667','1025','0616','6628','4394','1315','9172','7219','0029','0127','0187','0515','1535','3693','9340','1986','0840','2525','5447','0128','0398','9998','8477','1013','0907','2003','0816','1526','7648','1654','5517'];
-data.sold=[...new Set([...demoSoldNumbers(),...additionalSoldNumbers])].sort();save();
+data.sold=[...new Set([...demoSoldNumbers(),...additionalSoldNumbers])].filter(n=>n!=='6222').sort();save();
 function load(){try{return {...defaults,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){return {...defaults}}}
 function save(){localStorage.setItem(KEY,JSON.stringify(data))}
 const $=id=>document.getElementById(id);
