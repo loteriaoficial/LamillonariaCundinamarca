@@ -86,7 +86,7 @@ const defaults={price:65000,nequi:'3103289887',bre:'3103289887',whats:'573160628
 let data=load(),selected=new Set(),method='Nequi';
 data.price=65000;save();
 // Se conservan todos los números que ya estaban vendidos y se agregan los nuevos.
-const additionalSoldNumbers=['2845','5144','9798','2322','3204','9937','2667','1025','0616','6628','4394','1315','9172','7219','0029','0127','0187','0515','1535','3693','9340','1986','0840','2525','5447','0128','0398','9998','8477','1013','0907','2003','0816','1526','7648','1654','5517','0053','1031','1326','1827','1842','2177','3987','4012','7283'];
+const additionalSoldNumbers=['0129','1228','0002','9502','2531','4583','3463','0792','2845','5144','9798','2322','3204','9937','2667','1025','0616','6628','4394','1315','9172','7219','0029','0127','0187','0515','1535','3693','9340','1986','0840','2525','5447','0128','0398','9998','8477','1013','0907','2003','0816','1526','7648','1654','5517','0053','1031','1326','1827','1842','2177','3987','4012','7283'];
 data.sold=[...new Set([...demoSoldNumbers(),...additionalSoldNumbers])].filter(n=>n!=='6222').sort();save();
 function load(){try{return {...defaults,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){return {...defaults}}}
 function save(){localStorage.setItem(KEY,JSON.stringify(data))}
