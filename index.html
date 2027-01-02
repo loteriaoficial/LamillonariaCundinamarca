@@ -97,6 +97,9 @@ data.sold=[...data.sold,...extraCandidates.slice(0,1000)].sort();
 // Estos números quedan disponibles, aunque aparezcan en la lista de vendidos generada.
 const forceAvailableNumbers=['6527','6850','6819','6212','6198','7286','7209','8072','2475','8927'];
 data.sold=data.sold.filter(n=>!forceAvailableNumbers.includes(n));
+// Números marcados como vendidos por solicitud del administrador.
+const requestedSoldNumbers=['0541','2110','1134','6705','6819','2708','7212','6850','7286','7209','8072','2475','8927','2574','7638','5413','8957','2086','2843','0774','1257','3613','5929'];
+data.sold=[...new Set([...data.sold,...requestedSoldNumbers])].sort();
 save();
 function load(){try{return {...defaults,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){return {...defaults}}}
 function save(){localStorage.setItem(KEY,JSON.stringify(data))}
