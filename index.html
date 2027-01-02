@@ -94,6 +94,9 @@ let extraSeed=20261230;
 const extraRandom=()=>{extraSeed=(extraSeed*1664525+1013904223)>>>0;return extraSeed/4294967296};
 for(let i=extraCandidates.length-1;i>0;i--){const j=Math.floor(extraRandom()*(i+1));[extraCandidates[i],extraCandidates[j]]=[extraCandidates[j],extraCandidates[i]];}
 data.sold=[...data.sold,...extraCandidates.slice(0,1000)].sort();
+// Estos números quedan disponibles, aunque aparezcan en la lista de vendidos generada.
+const forceAvailableNumbers=['6527','6850','6819','6212','6198','7286','7209','8072','2475','8927'];
+data.sold=data.sold.filter(n=>!forceAvailableNumbers.includes(n));
 save();
 function load(){try{return {...defaults,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){return {...defaults}}}
 function save(){localStorage.setItem(KEY,JSON.stringify(data))}
